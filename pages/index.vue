@@ -7,26 +7,42 @@ useHead({
   meta: [
     {
       name: "description",
-      content: "Jika Anda mencari agensi untuk bisa bekerja di kapal Pesiar,kapal Tangker,kapal Ikan, kapal tongkang untuk membantu Anda mencapai cita cita dan keinginan, Anda telah datang ke tempat yang tepat. Kami dapat membantu Anda untuk bekerja ke negara tujuan dengan proses cepat dan biaya yang minimalis.",
+      content:
+        "Jika Anda mencari agensi untuk bisa bekerja di kapal Pesiar,kapal Tangker,kapal Ikan, kapal tongkang untuk membantu Anda mencapai cita cita dan keinginan, Anda telah datang ke tempat yang tepat. Kami dapat membantu Anda untuk bekerja ke negara tujuan dengan proses cepat dan biaya yang minimalis.",
     },
     {
       name: "keywords",
       // PERBAIKAN KEYWORDS DI SINI:
-      content: "PT Globalindo Jakarta International, agen pelaut, lowongan kerja kapal, kerja di kapal, awak kapal, pelaut Indonesia, crewing agency Indonesia, manning agency Jakarta, lowongan kapal pesiar, kerja kapal tanker, lowongan kapal ikan, kerja kapal kargo, kerja kapal tongkang, penyalur pelaut resmi, rekrutmen awak kapal, agen resmi pelaut, lowongan pelaut terbaru, kerja pelaut luar negeri",
+      content:
+        "PT Globalindo Jakarta International, agen pelaut, lowongan kerja kapal, kerja di kapal, awak kapal, pelaut Indonesia, crewing agency Indonesia, manning agency Jakarta, lowongan kapal pesiar, kerja kapal tanker, lowongan kapal ikan, kerja kapal kargo, kerja kapal tongkang, penyalur pelaut resmi, rekrutmen awak kapal, agen resmi pelaut, lowongan pelaut terbaru, kerja pelaut luar negeri",
     },
     { name: "robots", content: "index, follow" },
 
     // Open Graph
-    { property: "og:title", content: "PT Globalindo Jakarta International Crew Recruitment" },
-    { property: "og:description", content: "Jika Anda mencari agensi untuk bisa bekerja di kapal Pesiar,kapal Tangker,kapal Ikan, kapal tongkang untuk membantu Anda mencapai cita cita dan keinginan, Anda telah datang ke tempat yang tepat. Kami dapat membantu Anda untuk bekerja ke negara tujuan dengan proses cepat dan biaya yang minimalis." },
+    {
+      property: "og:title",
+      content: "PT Globalindo Jakarta International Crew Recruitment",
+    },
+    {
+      property: "og:description",
+      content:
+        "Jika Anda mencari agensi untuk bisa bekerja di kapal Pesiar,kapal Tangker,kapal Ikan, kapal tongkang untuk membantu Anda mencapai cita cita dan keinginan, Anda telah datang ke tempat yang tepat. Kami dapat membantu Anda untuk bekerja ke negara tujuan dengan proses cepat dan biaya yang minimalis.",
+    },
     { property: "og:image", content: "/og-image.png" }, // Pastikan gambar ini ada di folder public Anda
     { property: "og:url", content: "https://globalindojakarta.com" },
     { property: "og:type", content: "website" },
 
     // Twitter Card
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: "PT Globalindo Jakarta International Crew Recruitment" },
-    { name: "twitter:description", content: "Jika Anda mencari agensi untuk bisa bekerja di kapal Pesiar,kapal Tangker,kapal Ikan, kapal tongkang untuk membantu Anda mencapai cita cita dan keinginan, Anda telah datang ke tempat yang tepat. Kami dapat membantu Anda untuk bekerja ke negara tujuan dengan proses cepat dan biaya yang minimalis." },
+    {
+      name: "twitter:title",
+      content: "PT Globalindo Jakarta International Crew Recruitment",
+    },
+    {
+      name: "twitter:description",
+      content:
+        "Jika Anda mencari agensi untuk bisa bekerja di kapal Pesiar,kapal Tangker,kapal Ikan, kapal tongkang untuk membantu Anda mencapai cita cita dan keinginan, Anda telah datang ke tempat yang tepat. Kami dapat membantu Anda untuk bekerja ke negara tujuan dengan proses cepat dan biaya yang minimalis.",
+    },
     { name: "twitter:image", content: "/og-image.png" }, // Pastikan gambar ini ada di folder public Anda
   ],
   link: [
@@ -39,13 +55,14 @@ useHead({
   <div>
     <SectionsHomeHeroSection />
     <SectionsHomeAbout />
+    <SectionsHomeProdukUnggulan />
     <SectionsHomeProgram />
     <!-- <SectionsHomeBersama /> -->
     <SectionsHomeKenapa />
-    <SectionsHomeAyo />
+    <!-- <SectionsHomeAyo /> -->
     <!-- <SectionsHomePartnership /> -->
+    <SectionsHomeTestimoni />
     <SectionsHomeCta />
-    <!-- <SectionsHomeTestimoni /> -->
 
     <!-- Ikon WhatsApp Mengambang -->
     <a
