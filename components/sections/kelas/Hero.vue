@@ -12,7 +12,7 @@
           </div>
           <div class="relative">
             <h3 class="text-center text-white text-6xl font-semibold">Harga 🧑‍🎓</h3>
-            <h3 class="text-center text-white text-2xl mt-2">Dari Canggung ke Cas-Cis-Cus, Bareng Glotlink!</h3>
+            <h3 class="text-center text-gray-300 text-2xl mt-2">Dari Impian ke Pelayaran, Wujudkan Karirmu di Lautan Bersama Kami</h3>
           </div>
         </div>
       </div>

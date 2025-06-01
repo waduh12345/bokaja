@@ -1,11 +1,12 @@
 <template>
-    <section class="pt-14 md:pt-2 py-20 bg-[#E6E5E5]">
+    <section class="pt-14 md:pt-2 py-12 bg-[#ECF3FE]">
       <AtomsContainer>
   
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-12">
             <div class="flex items-center justify-center md:justify-start md:px-6">
               <h3 class="text-black mb-4 text-xl md:text-3xl font-semibold text-left">
-                  Ayo bergabung program belajar kami dengan 3 langkah mudah
+                {{ homes?.information_title }}
+                <p class="text-black text-left mt-4 text-lg">Anda bisa mendapat pekerjaan dengan Gaji yang lebih besar dari pada bekerja di Indonesia dengan proses yang cepat dan terarah</p>
               </h3>
             </div>
 
@@ -20,12 +21,14 @@
                     :pagination="{ clickable: true }"
                     class="w-full h-full"
                     >
-                    <SwiperSlide
-                        v-for="(slide, i) in slider"
-                        :key="i"
-                        class="relative w-full h-full"
-                    >
-                        <img :src="slide.image" :alt="slide.title" class="w-full h-full object-cover" />
+                    <SwiperSlide class="relative w-full h-full" v-if="homes?.information_images[0] !== ''">
+                      <img :src="homes?.information_images[0]" :alt="homes?.information_title" class="w-full h-full object-cover" />
+                    </SwiperSlide>
+                    <SwiperSlide class="relative w-full h-full" v-if="homes?.information_images[1] !== ''">
+                      <img :src="homes?.information_images[1]" :alt="homes?.information_title" class="w-full h-full object-cover" />
+                    </SwiperSlide>
+                    <SwiperSlide class="relative w-full h-full" v-if="homes?.information_images[2] !== ''">
+                      <img :src="homes?.information_images[2]" :alt="homes?.information_title" class="w-full h-full object-cover" />
                     </SwiperSlide>
                 </Swiper>
             </div>
@@ -37,36 +40,21 @@
   </template>
   
   <script setup lang="ts">
-import { Swiper, SwiperSlide } from 'swiper/vue'
-import { Autoplay, Pagination, Navigation } from 'swiper/modules'
-import { useRoute, useRouter } from 'vue-router';
-import { ref, onMounted } from 'vue';
+    import { Swiper, SwiperSlide } from 'swiper/vue'
+    import { Autoplay, Pagination, Navigation } from 'swiper/modules'
+    import { useRoute, useRouter } from 'vue-router';
+    import { ref, onMounted } from 'vue';
 
-import 'swiper/css'
-import 'swiper/css/navigation'
-import 'swiper/css/pagination'
-import 'swiper/css/autoplay'
+    import 'swiper/css'
+    import 'swiper/css/navigation'
+    import 'swiper/css/pagination'
+    import 'swiper/css/autoplay'
 
-const slider = ref([]);
-
-const url = 'https://cms.fnalawoffice.com/api/sliders';
+    import { getHome } from "@/composables/utils";
   
-const response = await fetch(url, {
-  method: 'GET',
-  headers: {
-    'Content-Type': 'application/json',
-    'X-API-KEY': 'eyJpdiI6IjkzUFYyTWdid2ZNYXFBVEg0VTFZR0E9PSIsInZhbHVlIjoiZ0dyZzkxOGVOUjIxK1dhci9vbm9YV2p2d2dEY2hDUVpUVkRsZ1pZa2ZOUzlRZVFkaGJ0VjF5ektnSTBkazJRRWp6c0J3a3pBZ3R5eE5UWHlRYll6OXIzeEpEcVdKdTFDOXYxMW5Fb00vdmxjTjRFM3Q5aVNHclppRlh6OXl4dFUiLCJtYWMiOiJiNDIxYWIxZDk1NzM4MmIwMDU5NDI3MGE2NzAyNzYxYjIzYjQzZDQ1ODhiZDg1NjBkNTgxMzg4Njg1ZWU3ODkzIiwidGFnIjoiIn0='
-  }
-});
-
-const result = await response.json();
-
-if (result && Array.isArray(result.data)) {
-  slider.value = result.data.map((item: any) => ({
-    id: item.id,
-    image: `https://cms.fnalawoffice.com${item.media[0].original_url}`,
-  }));
-} else {
-  console.error('Format data tidak sesuai:', result);
-}
+    const homes = ref<any>(null);
+    
+    onMounted(async () => {
+      homes.value = await getHome();
+    });
 </script>

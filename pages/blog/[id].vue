@@ -1,5 +1,5 @@
 <template>
-  <section class="h-[300px] bg-[#4633a8] bg-cover bg-center">
+  <section class="h-[340px] md:h-[300px] bg-[#0151CA] bg-cover bg-center">
     <AtomsContainer class="h-full">
       <!-- Judul -->
       <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 gap-6 h-full">
@@ -10,13 +10,13 @@
               <span class="w-16 h-32 rounded-r-full flex bg-[#f88fc2] blur-2xl mt-14"></span>
             </span>
           </div>
-          <div class="relative mt-[125px]" v-if="blog">
-            <h3 class="text-center text-white text-5xl font-semibold">{{ blog.title }}</h3>
-            <h3 class="text-center text-white text-2xl mt-2">Published Date: {{ blog.date }}</h3>
+          <div class="relative mt-[145px]" v-if="blog">
+            <h3 class="text-center text-gray-300 text-2xl md:text-3xl font-semibold">{{ blog.title }}</h3>
+            <h3 class="text-center text-gray-300 text-xl md:text-2xl mt-2">Published Date: {{ blog.date }}</h3>
           </div>
           <div class="relative mt-[105px]" v-else>
-            <h3 class="text-center text-white text-5xl font-semibold">Blog 🧑‍🎓</h3>
-            <h3 class="text-center text-white text-2xl mt-2">Dari Canggung ke Cas-Cis-Cus, Bareng Glotlink!</h3>
+            <h3 class="text-center text-gray-300 text-5xl font-semibold">Blog 🧑‍🎓</h3>
+            <h3 class="text-center text-gray-300 text-2xl mt-2">Dari Impian ke Pelayaran, Wujudkan Karirmu di Lautan Bersama Kami</h3>
           </div>
         </div>
       </div>
@@ -46,9 +46,9 @@
     </section>
     <!-- Ikon WhatsApp Mengambang -->
     <a
-      href="https://wa.me/6281998002469"
+      href="https://wa.me/6281339537328"
       target="_blank"
-      class="fixed bottom-8 right-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg flex items-center justify-center transition-transform transform hover:scale-110"
+      class="fixed bottom-8 right-6 bg-[#0152C8] hover:bg-[#ECF3FE] text-white p-4 rounded-full shadow-lg flex items-center justify-center transition-transform transform hover:scale-110"
     >
       <img src="/images/icon-whatsapp.svg" alt="WhatsApp" class="w-6 h-6" />
     </a>
@@ -56,37 +56,38 @@
   
   <script setup>
   useHead({
-  title: "Glotlink - Jasa Pembuatan Website Murah",
+  title: "PT Globalindo Jakarta International Crew Recruitment",
   htmlAttrs: {
     lang: "id",
   },
   meta: [
     {
       name: "description",
-      content: "Digitalisasikan bisnismu bersama GLOTLINK Kami menyediakan solusi digital seperti website, aplikasi, dan strategi pemasaran online.",
+      content: "Jika Anda mencari agensi untuk bisa bekerja di kapal Pesiar,kapal Tangker,kapal Ikan, kapal tongkang untuk membantu Anda mencapai cita cita dan keinginan, Anda telah datang ke tempat yang tepat. Kami dapat membantu Anda untuk bekerja ke negara tujuan dengan proses cepat dan biaya yang minimalis.",
     },
     {
       name: "keywords",
-      content: "naditechno, digitalisasi bisnis, jasa website, jasa aplikasi, web development, software house, digital marketing, e commerce shop, web online shop, web mobile, web cbt online, cbt online, kost murah, aplikasi kost murah, aplikasi siakad, aplikasi siakad murah, web siakad, website sekolah",
+      // PERBAIKAN KEYWORDS DI SINI:
+      content: "PT Globalindo Jakarta International, agen pelaut, lowongan kerja kapal, kerja di kapal, awak kapal, pelaut Indonesia, crewing agency Indonesia, manning agency Jakarta, lowongan kapal pesiar, kerja kapal tanker, lowongan kapal ikan, kerja kapal kargo, kerja kapal tongkang, penyalur pelaut resmi, rekrutmen awak kapal, agen resmi pelaut, lowongan pelaut terbaru, kerja pelaut luar negeri",
     },
     { name: "robots", content: "index, follow" },
 
     // Open Graph
-    { property: "og:title", content: "Glotlink - Jasa Pembuatan Website Murah" },
-    { property: "og:description", content: "Digitalisasikan bisnismu bersama GLOTLINK Solusi digital untuk era modern." },
-    { property: "og:image", content: "/og-image.png" },
-    { property: "og:url", content: "https://glotlink" },
+    { property: "og:title", content: "PT Globalindo Jakarta International Crew Recruitment" },
+    { property: "og:description", content: "Jika Anda mencari agensi untuk bisa bekerja di kapal Pesiar,kapal Tangker,kapal Ikan, kapal tongkang untuk membantu Anda mencapai cita cita dan keinginan, Anda telah datang ke tempat yang tepat. Kami dapat membantu Anda untuk bekerja ke negara tujuan dengan proses cepat dan biaya yang minimalis." },
+    { property: "og:image", content: "/og-image.png" }, // Pastikan gambar ini ada di folder public Anda
+    { property: "og:url", content: "https://globalindojakarta.com" },
     { property: "og:type", content: "website" },
 
     // Twitter Card
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: "Glotlink - Jasa Pembuatan Website Murah" },
-    { name: "twitter:description", content: "Solusi digital untuk bisnismu dari Glotlink" },
-    { name: "twitter:image", content: "/og-image.png" },
+    { name: "twitter:title", content: "PT Globalindo Jakarta International Crew Recruitment" },
+    { name: "twitter:description", content: "Jika Anda mencari agensi untuk bisa bekerja di kapal Pesiar,kapal Tangker,kapal Ikan, kapal tongkang untuk membantu Anda mencapai cita cita dan keinginan, Anda telah datang ke tempat yang tepat. Kami dapat membantu Anda untuk bekerja ke negara tujuan dengan proses cepat dan biaya yang minimalis." },
+    { name: "twitter:image", content: "/og-image.png" }, // Pastikan gambar ini ada di folder public Anda
   ],
   link: [
-    { rel: "icon", type: "image/png", href: "/logo.webp" },
-    { rel: "canonical", href: "https://glotlink" },
+    { rel: "icon", type: "image/png", href: "/logo-logo-globalindo.png" }, // Pastikan logo ini ada di folder public
+    { rel: "canonical", href: "https://globalindojakarta.com" },
   ],
 });
 
@@ -100,7 +101,7 @@
   // Fungsi untuk fetch data blog dari API berdasarkan ID
   const fetchBlog = async (id) => {
     try {
-      const response = await fetch(`https://cms-les.naditechno.id/api/blog/${id}`);
+      const response = await fetch(`https://cms.globalindojakarta.com/api/blog/${id}`);
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }

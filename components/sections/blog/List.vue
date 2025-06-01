@@ -26,7 +26,7 @@ const limitWords = (text: string, maxWords: number) => {
 // Fetch API
 const fetchBlogs = async () => {
   try {
-    const response = await fetch('https://cms-les.naditechno.id/api/blog/list/1', {
+    const response = await fetch('https://cms.globalindojakarta.com/api/blog/list/1', {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -99,11 +99,11 @@ const goToBlog = (slug: string) => {
 
 
 <template>
-  <section class="py-20" id="profile">
+  <section class="py-8" id="profile">
     <AtomsContainer>
       <!-- FILTER & EVENT LIST -->
       <div class="">
-        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           <div 
               v-for="blog in paginatedBlogs"
               :key="blog.id"
@@ -125,7 +125,7 @@ const goToBlog = (slug: string) => {
               </div>
               <br>
               <button 
-                  class="mt-auto px-4 py-2 bg-[#4633a8] text-white rounded-lg hover:bg-opacity-80 transition duration-300"
+                  class="mt-auto px-4 py-2 bg-[#0151CA] text-white rounded-lg hover:bg-opacity-80 transition duration-300"
                   @click="goToBlog(blog.slug)"
               >
                   Lihat Selengkapnya

@@ -19,52 +19,34 @@ const navLinks = computed(() => {
     return [
       { text: "Home", href: "/" },
       {
-        text: "Kelas",
+        text: "Profil",
         hasDropdown: true,
         dropdown: [
-          { text: "Kelas Offline", href: "/kelas/offline" },
-          { text: "Kelas Online", href: "/kelas/online" },
-          { text: "Kelas Private", href: "/kelas/private" },
+          { text: "Sejarah", href: "/profil/sejarah" },
+          { text: "Legalitas", href: "/profil/legalitas" },
+          // { text: "Tim Kita", href: "/profil/tim" },
         ]
       },
-      {
-        text: "Program",
-        hasDropdown: true,
-        dropdown: [
-          { text: "Bahasa Inggris", href: "/program/english" },
-          { text: "Bahasa Jepang", href: "/program/jepang" },
-          { text: "Bahasa Jerman", href: "/program/jerman" },
-          { text: "Bahasa Korea", href: "/program/korea" },
-        ]
-      },
+      { text: "Apply", href: "/lowongan-kerja" },
+      { text: "Galeri", href: "/galeri" },
       { text: "Blog", href: "/blog" },
-      { text: "Karir", href: "/karir" },
       { text: "Hubungi Kami", href: "/hubungi-kami" },
     ]
   } else {
     return [
-    { text: "Home", href: "/" },
+      { text: "Home", href: "/" },
       {
-        text: "Kelas",
+        text: "Profil",
         hasDropdown: true,
         dropdown: [
-          { text: "Kelas Offline", href: "/kelas/offline" },
-          { text: "Kelas Online", href: "/kelas/online" },
-          { text: "Kelas Private", href: "/kelas/private" },
+          { text: "Sejarah", href: "/profil/sejarah" },
+          { text: "Legalitas", href: "/profil/legalitas" },
+          // { text: "Tim Kita", href: "/profil/tim" },
         ]
       },
-      {
-        text: "Program",
-        hasDropdown: true,
-        dropdown: [
-          { text: "Bahasa Inggris", href: "/program/english" },
-          { text: "Bahasa Jepang", href: "/program/jepang" },
-          { text: "Bahasa Jerman", href: "/program/jerman" },
-          { text: "Bahasa Korea", href: "/program/korea" },
-        ]
-      },
+      { text: "Apply", href: "/lowongan-kerja" },
+      { text: "Galeri", href: "/galeri" },
       { text: "Blog", href: "/blog" },
-      { text: "Karir", href: "/karir" },
       { text: "Hubungi Kami", href: "/hubungi-kami" },
     ]
   }
@@ -101,7 +83,7 @@ const hoveredMenu = ref<string | null>(null);
     :class="[
       'mx-auto flex items-center justify-between transition-all duration-300 ease-in-out',
       isScrolled
-        ? 'w-full bg-[#4633a8] text-white rounded-none px-36 py-2'
+        ? 'w-full bg-[#0152C8] text-black-200 rounded-none px-6 py-2'
         : 'w-[80%] mt-8 bg-white text-black rounded-xl shadow-lg px-6 py-3'
     ]"
   >
@@ -109,15 +91,12 @@ const hoveredMenu = ref<string | null>(null);
     <div class="inline-flex items-center gap-2">
       <NuxtLink to="/" class="flex items-center gap-2">
         <img
-          src="/logo.webp"
+          src="/logo-globalindo.png"
           alt="logo"
-          class="h-12 rounded-l-full"
+          class="h-10 md:h-12 rounded-l-full"
         />
-        <span
-          class="hidden sm:inline text-3xl transition-all"
-          :class="isScrolled ? 'text-white' : 'text-black'"
-        >
-          GLOTLINK
+        <span :class="['text-2xl font-bold hidden md:block', isScrolled ? 'text-white' : 'text-black']">
+          PT Globalindo Jakarta
         </span>
       </NuxtLink>
     </div>
@@ -126,7 +105,8 @@ const hoveredMenu = ref<string | null>(null);
     <div
       :class="[
         'transition-all duration-300 ease-in-out flex flex-col lg:flex-row lg:items-center gap-6',
-        navIsOpen ? 'visible opacity-100 translate-y-0 absolute top-full left-0 w-full bg-white p-4 z-50' : 'hidden lg:flex'
+        navIsOpen ? 'visible opacity-100 translate-y-0 absolute top-full left-0 w-full p-4 z-50' : 'hidden lg:flex',
+        isScrolled ? 'bg-[#0152C8]' : 'bg-white'
       ]"
     >
       <ul
@@ -135,7 +115,11 @@ const hoveredMenu = ref<string | null>(null);
           isScrolled ? 'text-white' : 'text-black'
         ]"
       >
-        <li v-for="navItem in navLinks" :key="navItem.text" class="relative">
+        <li 
+          v-for="navItem in navLinks" 
+          :key="navItem.text"
+          class="relative"
+        >
           <AtomsNavLink
             v-if="!navItem.hasDropdown"
             :href="navItem.href ?? ''"
@@ -150,13 +134,12 @@ const hoveredMenu = ref<string | null>(null);
           >
             <button class="flex items-center gap-2 text-xl mt-[1px]">
               {{ navItem.text }}
-              <span class="text-xs">▼</span>
             </button>
             <ul
               v-if="hoveredMenu === navItem.text"
               :class="[
                 'absolute top-full left-0 w-48 shadow-lg transition duration-200 z-10 rounded-lg',
-                isScrolled ? 'text-white bg-[#4633a8]' : 'text-black bg-white'
+                isScrolled ? 'text-black-200 bg-[#0152C8]' : 'text-black bg-white'
               ]"
             >
               <li
@@ -164,7 +147,7 @@ const hoveredMenu = ref<string | null>(null);
                 :key="subItem.text"
                 :class="[
                   'px-4 py-2 rounded-lg ',
-                  isScrolled ? 'hover:bg-[#6c5ce7]' : 'hover:bg-[#F2F2F2]'
+                  isScrolled ? 'hover:bg-[#0152C8]' : 'hover:bg-[#F2F2F2]'
                 ]"
               >
                 <NuxtLink :to="subItem.href" @click="handleMenuClick">{{ subItem.text }}</NuxtLink>

@@ -10,9 +10,9 @@
                         </span>
                     </div>
                     <div class="relative">
-                        <AtomsTitle texte="Hubungi Kami – Glotlink" />
+                        <AtomsTitle texte="Hubungi Kami – JASAKODING.AI" />
                         <h3 class="text-black-800 dark:text-black-200 font-semibold text-xl pt-4">
-                            Digitalisasikan Bisnismu Bersama Glotlink
+                            Digitalisasikan Bisnismu Bersama JASAKODING.AI
                         </h3>
                     </div>
                 </div>
@@ -88,7 +88,7 @@ onMounted(async () => {
   if (process.client) {
     const L = await import('leaflet') // Dynamic import agar tidak diakses saat SSR
 
-    const { data } = await useFetch('https://cms-les.naditechno.id/api/setting')
+    const { data } = await useFetch('https://cms.globalindojakarta.com/api/setting')
     setting.value = data.value?.data
 
     // Gunakan path attributes jika data ada di dalam attributes
