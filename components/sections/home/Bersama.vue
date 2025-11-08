@@ -34,12 +34,12 @@
   import { useRoute, useRouter } from 'vue-router';
   import { ref, onMounted } from 'vue';
 
-  import { getHome } from "@/composables/utils";
+  import { getSetting } from "@/composables/utils";
   
   const homes = ref<any>(null);
   
   onMounted(async () => {
-    homes.value = await getHome();
+    homes.value = await getSetting();
   });
 </script>
 

@@ -27,7 +27,7 @@
             <p
               class="pt-6 text-black-700 dark:text-black-300 text-xl md:text-xl text-justify"
             >
-              BugarRasa Katering adalah penyedia solusi makanan sehat harian dan
+              PRODUCT DIGITAL adalah penyedia solusi makanan sehat harian dan
               katering yang lahir dari semangat untuk membuat gaya hidup sehat
               lebih mudah, lezat, dan menyenangkan bagi semua orang. Kami
               percaya bahwa makanan bernutrisi adalah kunci utama untuk energi,
@@ -40,7 +40,7 @@
             <p
               class="pt-4 text-black-700 dark:text-black-300 text-xl md:text-xl text-justify"
             >
-              Keunggulan utama BugarRasa Katering terletak pada dedikasi kami
+              Keunggulan utama PRODUCT DIGITAL terletak pada dedikasi kami
               terhadap kualitas dan kemurnian. Kami hanya menggunakan
               bahan-bahan segar pilihan, sebisa mungkin mengutamakan produk
               organik lokal, dan meraciknya melalui resep-resep inovatif yang
@@ -59,13 +59,11 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
-import { getSetting, getHome } from "@/composables/utils";
+import { getSetting } from "@/composables/utils";
 
 const setting = ref<any>(null);
-const home = ref<any>(null);
 
 onMounted(async () => {
-  home.value = await getHome();
   setting.value = await getSetting();
 });
 </script>

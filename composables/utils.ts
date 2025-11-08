@@ -25,27 +25,27 @@ export const useFetch = async (options: {
 
 // Ambil data user dari /me
 export const getUserData = async () => {
+  const existingToken = localStorage.getItem('authToken');
+  if (existingToken) {
+    const data = await useFetch({
+      method: "GET",
+      url: "https://cms.bookaja.com/api/v1/me",
+      headers: {
+        'Authorization': `Bearer ${existingToken}`,
+        'Accept': 'application/json' // Header tambahan yang umum digunakan
+      }
+    });
 
-  const data = await useFetch({
-    method: "GET",
-    url: "https://cms.globalindojakarta.com/api/v1/me",
-  });
-
-  return data.data; // Sesuai struktur respon
+    return data.data; // Sesuai struktur respon
+  }else{
+    return null;
+  }
 };
 
 export const getSetting = async () => {
   const data = await useFetch({
     method: "GET",
-    url: "https://cms.globalindojakarta.com/api/setting",
-  });
-  return data.data; // Sesuai struktur respon
-};
-
-export const getHome = async () => {
-  const data = await useFetch({
-    method: "GET",
-    url: "https://cms.globalindojakarta.com/api/home",
+    url: "https://cms.bookaja.com/api/v1/setting",
   });
   return data.data; // Sesuai struktur respon
 };

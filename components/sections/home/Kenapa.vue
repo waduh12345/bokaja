@@ -35,7 +35,7 @@
             <NuxtImg
               :src="homes?.why[0].image"
               alt="artikel.title"
-              class="w-1/5"
+              class="w-3/5"
             />
           </div>
 
@@ -61,7 +61,7 @@
             <NuxtImg
               :src="homes?.why[1].image"
               alt="artikel.title"
-              class="w-1/5"
+              class="w-3/5"
             />
           </div>
 
@@ -87,7 +87,7 @@
             <NuxtImg
               :src="homes?.why[2].image"
               alt="artikel.title"
-              class="w-1/5"
+              class="w-3/5"
             />
           </div>
 
@@ -113,7 +113,7 @@
             <NuxtImg
               :src="homes?.why[3].image"
               alt="artikel.title"
-              class="w-1/5"
+              class="w-3/5"
             />
           </div>
 
@@ -139,7 +139,7 @@
             <NuxtImg
               :src="homes?.why[4].image"
               alt="artikel.title"
-              class="w-1/5"
+              class="w-3/5"
             />
           </div>
 
@@ -165,7 +165,7 @@
             <NuxtImg
               :src="homes?.why[5].image"
               alt="artikel.title"
-              class="w-1/5"
+              class="w-3/5"
             />
           </div>
 
@@ -188,12 +188,12 @@
 import { useRoute, useRouter } from "vue-router";
 import { ref, onMounted } from "vue";
 
-import { getHome } from "@/composables/utils";
+import { getSetting } from "@/composables/utils";
 
 const homes = ref<any>(null);
 
 onMounted(async () => {
-  homes.value = await getHome();
+  homes.value = await getSetting();
 });
 </script>
 

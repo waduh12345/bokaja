@@ -12,7 +12,7 @@
             </div>
             <div class="relative mt-[105px]">
               <h3 class="text-center text-gray-300 text-5xl font-semibold">Program 🧑‍🎓</h3>
-              <h3 class="text-center text-gray-300 text-2xl mt-2">Dari Impian ke Pelayaran, Wujudkan Karirmu di Lautan Bersama Kami</h3>
+              <h3 class="text-center text-gray-300 text-2xl mt-2">Solusi Katering Sehat, Tanpa Kompromi Rasa</h3>
             </div>
           </div>
         </div>

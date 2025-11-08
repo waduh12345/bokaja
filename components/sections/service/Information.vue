@@ -58,7 +58,7 @@ const layanans = ref<Layanan[]>([]);
 // Fetch API
 const fetchLayanans = async () => {
     try {
-    const response = await fetch('https://api-community-management.JASAKODING.AI/layanan?orderBy=nomor&order=ASC', {
+    const response = await fetch('https://api-community-management.BOOKAJA/layanan?orderBy=nomor&order=ASC', {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -73,7 +73,7 @@ const fetchLayanans = async () => {
         title: item.title,
         content: item.content,
         note: item.note,
-        image: `https://api-community-management.JASAKODING.AI/media/${item.image}`, // Pastikan base URL sesuai kebutuhan
+        image: `https://api-community-management.BOOKAJA/media/${item.image}`, // Pastikan base URL sesuai kebutuhan
         nominal: item.nominal,
         }));
     } else {

@@ -1,6 +1,6 @@
 
 <template>
-    <h2 class="text-2xl md:text-3xl text-black-800 dark:text-black font-bold">
+    <h2 class="text-2xl md:text-5xl text-[#0E2B4E] dark:text-[#0E2B4E] font-bold">
         {{ texte }}
     </h2>
 </template>

@@ -39,7 +39,7 @@
                 <h3
                   class="mt-4 text-black-800 dark:text-black-200 text-lg text-center font-semibold"
                 >
-                  BugarRasa Katering
+                  PRODUCT DIGITAL
                 </h3>
                 <!-- <div
                   class="program-content text-black-600 dark:text-black-300 text-sm leading-relaxed pt-2 text-center"
@@ -48,7 +48,7 @@
                 <p
                   class="program-content text-black-600 dark:text-black-300 text-sm leading-relaxed pt-2 text-justify"
                 >
-                  salah satu hidangan sehat khas "BugarRasa Katering", yang
+                  salah satu hidangan sehat khas "PRODUCT DIGITAL", yang
                   disajikan dengan menarik atau dikemas secara rapi, dengan
                   pencahayaan yang baik dan latar belakang bersih untuk
                   menonjolkan kesegaran dan kelezatan produknya
@@ -86,7 +86,7 @@ const limitWords = (text: string, maxWords: number) => {
 const fetchPrograms = async () => {
   try {
     const response = await fetch(
-      "https://cms.globalindojakarta.com/api/program/category?limit=3",
+      "https://cms-katering.karuhundeveloper.com/api/program/category?limit=3",
       {
         method: "GET",
         headers: {

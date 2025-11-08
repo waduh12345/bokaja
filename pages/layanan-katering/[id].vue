@@ -20,7 +20,7 @@
             <h3
               class="text-center text-gray-300 text-2xl md:text-3xl font-semibold"
             >
-              {{ blog.title }}
+              {{ blog.name }}
             </h3>
             <h3 class="text-center text-gray-300 text-xl md:text-2xl mt-2">
               Published Date: {{ blog.date }}
@@ -31,7 +31,7 @@
               Blog 🧑‍🎓
             </h3>
             <h3 class="text-center text-gray-300 text-2xl mt-2">
-              Dari Impian ke Pelayaran, Wujudkan Karirmu di Lautan Bersama Kami
+              Solusi Katering Sehat, Tanpa Kompromi Rasa
             </h3>
           </div>
         </div>
@@ -45,12 +45,12 @@
           <div v-if="blog">
             <img
               :src="blog.image"
-              :alt="blog.title"
+              :alt="blog.name"
               class="w-full h-96 object-cover rounded-xl my-6"
             />
             <div
-              class="blog-content text-black-600 dark:text-black-300 text-md leading-relaxed pt-4"
-              v-html="blog.content"
+              class="blog-description text-black-600 dark:text-black-300 text-md leading-relaxed pt-4"
+              v-html="blog.description"
             ></div>
           </div>
           <div v-else class="text-center text-black-600 dark:text-black-300">
@@ -62,7 +62,7 @@
   </section>
   <!-- Ikon WhatsApp Mengambang -->
   <a
-    href="https://wa.me/6281339537328"
+    href="https://wa.me/628123456789"
     target="_blank"
     class="fixed bottom-8 right-6 bg-[#0152C8] hover:bg-[#ECF3FE] text-white p-4 rounded-full shadow-lg flex items-center justify-center transition-transform transform hover:scale-110"
   >
@@ -72,54 +72,54 @@
 
 <script setup>
 useHead({
-  title: "PT Globalindo Jakarta International Crew Recruitment",
+  name: "PRODUCT DIGITAL International Crew Recruitment",
   htmlAttrs: {
     lang: "id",
   },
   meta: [
     {
       name: "description",
-      content:
+      description:
         "Jika Anda mencari agensi untuk bisa bekerja di kapal Pesiar,kapal Tangker,kapal Ikan, kapal tongkang untuk membantu Anda mencapai cita cita dan keinginan, Anda telah datang ke tempat yang tepat. Kami dapat membantu Anda untuk bekerja ke negara tujuan dengan proses cepat dan biaya yang minimalis.",
     },
     {
       name: "keywords",
       // PERBAIKAN KEYWORDS DI SINI:
-      content:
-        "PT Globalindo Jakarta International, agen pelaut, lowongan kerja kapal, kerja di kapal, awak kapal, pelaut Indonesia, crewing agency Indonesia, manning agency Jakarta, lowongan kapal pesiar, kerja kapal tanker, lowongan kapal ikan, kerja kapal kargo, kerja kapal tongkang, penyalur pelaut resmi, rekrutmen awak kapal, agen resmi pelaut, lowongan pelaut terbaru, kerja pelaut luar negeri",
+      description:
+        "PRODUCT DIGITAL International, agen pelaut, lowongan kerja kapal, kerja di kapal, awak kapal, pelaut Indonesia, crewing agency Indonesia, manning agency Jakarta, lowongan kapal pesiar, kerja kapal tanker, lowongan kapal ikan, kerja kapal kargo, kerja kapal tongkang, penyalur pelaut resmi, rekrutmen awak kapal, agen resmi pelaut, lowongan pelaut terbaru, kerja pelaut luar negeri",
     },
-    { name: "robots", content: "index, follow" },
+    { name: "robots", description: "index, follow" },
 
     // Open Graph
     {
-      property: "og:title",
-      content: "PT Globalindo Jakarta International Crew Recruitment",
+      property: "og:name",
+      description: "PRODUCT DIGITAL International Crew Recruitment",
     },
     {
       property: "og:description",
-      content:
+      description:
         "Jika Anda mencari agensi untuk bisa bekerja di kapal Pesiar,kapal Tangker,kapal Ikan, kapal tongkang untuk membantu Anda mencapai cita cita dan keinginan, Anda telah datang ke tempat yang tepat. Kami dapat membantu Anda untuk bekerja ke negara tujuan dengan proses cepat dan biaya yang minimalis.",
     },
-    { property: "og:image", content: "/og-image.png" }, // Pastikan gambar ini ada di folder public Anda
-    { property: "og:url", content: "https://globalindojakarta.com" },
-    { property: "og:type", content: "website" },
+    { property: "og:image", description: "/og-image.png" }, // Pastikan gambar ini ada di folder public Anda
+    { property: "og:url", description: "https://katering.karuhundeveloper.com" },
+    { property: "og:type", description: "website" },
 
     // Twitter Card
-    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:card", description: "summary_large_image" },
     {
-      name: "twitter:title",
-      content: "PT Globalindo Jakarta International Crew Recruitment",
+      name: "twitter:name",
+      description: "PRODUCT DIGITAL International Crew Recruitment",
     },
     {
       name: "twitter:description",
-      content:
+      description:
         "Jika Anda mencari agensi untuk bisa bekerja di kapal Pesiar,kapal Tangker,kapal Ikan, kapal tongkang untuk membantu Anda mencapai cita cita dan keinginan, Anda telah datang ke tempat yang tepat. Kami dapat membantu Anda untuk bekerja ke negara tujuan dengan proses cepat dan biaya yang minimalis.",
     },
-    { name: "twitter:image", content: "/og-image.png" }, // Pastikan gambar ini ada di folder public Anda
+    { name: "twitter:image", description: "/og-image.png" }, // Pastikan gambar ini ada di folder public Anda
   ],
   link: [
     { rel: "icon", type: "image/png", href: "/logo-logo-globalindo.png" }, // Pastikan logo ini ada di folder public
-    { rel: "canonical", href: "https://globalindojakarta.com" },
+    { rel: "canonical", href: "https://katering.karuhundeveloper.com" },
   ],
 });
 
@@ -134,7 +134,7 @@ const blog = ref(null); // Data blog yang diambil dari API
 const fetchBlog = async (id) => {
   try {
     const response = await fetch(
-      `https://cms.globalindojakarta.com/api/blog/${id}`
+      `https://cms-katering.karuhundeveloper.com/api/program/${id}`
     );
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
@@ -146,7 +146,7 @@ const fetchBlog = async (id) => {
     if (data && data.data) {
       blog.value = {
         id: data.data.id,
-        title: data.data.title,
+        name: data.data.name,
         image: data.data.media[0].original_url, // Sesuaikan path image
         date: data.data.created_at
           ? new Date(data.data.created_at).toLocaleDateString("id-ID", {
@@ -155,7 +155,7 @@ const fetchBlog = async (id) => {
               year: "numeric",
             })
           : "-",
-        content: data.data.content,
+        description: data.data.description,
       };
     } else {
       blog.value = null;

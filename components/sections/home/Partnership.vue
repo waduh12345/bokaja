@@ -47,7 +47,7 @@
   import 'swiper/css/pagination'
   import 'swiper/css/autoplay'
   const slider = ref([]);
-  const url = 'https://cms.globalindojakarta.com/api/partner';
+  const url = 'https://cms-katering.karuhundeveloper.com/api/partner';
   const response = await fetch(url, {
     method: 'GET',
     headers: {

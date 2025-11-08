@@ -1,42 +1,51 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+
+// State untuk input pencarian FAQ
+const searchQueryFaq = ref('');
+
+// Fungsi placeholder jika ingin menambahkan logika pencarian nanti
+const handleFaqSearch = () => {
+  if (searchQueryFaq.value.trim()) {
+    console.log('Mencari FAQ untuk:', searchQueryFaq.value);
+    // Implementasikan logika pencarian di sini
+    // Misalnya, emit event atau filter daftar FAQ yang ada
+  }
+};
+</script>
+
 <template>
-  <section class="h-[300px] bg-[#0151CA] bg-cover bg-center">
+  <section class="h-[300px] bg-[#0E2B4E] text-white bg-cover bg-center">
     <AtomsContainer class="h-full">
       <div class="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 gap-6 h-full">
         <div class="relative min-h-[180px] h-full flex items-center justify-center">
-          <div class="absolute left-0 top-0 h-full w-full flex justify-end">
+          <div class="absolute left-0 top-0 h-full w-full flex justify-end pointer-events-none">
             <span class="flex opacity-20">
               <span class="w-16 h-32 rounded-l-full flex bg-primary blur-2xl"></span>
               <span class="w-16 h-32 rounded-r-full flex bg-[#f88fc2] blur-2xl mt-14"></span>
             </span>
           </div>
-          <div class="relative mt-[125px] md:mt-[105px]">
-            <h3 class="text-center text-gray-300 text-3xl md:text-5xl font-semibold">{{ pageTitle }} 🧑‍🎓</h3>
-            <h3 class="text-center text-gray-300 text-xl md:text-2xl mt-2">Dari Impian ke Pelayaran, Wujudkan Karirmu di Lautan Bersama Kami</h3>
+
+          <div class="relative mt-[100px] md:mt-[120px] w-full max-w-4xl text-center">
+            <h3 class="text-center text-gray-100 text-3xl md:text-5xl font-semibold">
+              Halaman Profil
+            </h3>
+            <p class="text-center text-white text-lg mt-1">
+              Temukan jawaban cepat untuk pertanyaan umum.
+            </p>
           </div>
         </div>
       </div>
     </AtomsContainer>
   </section>
 </template>
-<script setup lang="ts">
-import { computed } from 'vue';
-import { useRoute } from 'vue-router'; // Di Nuxt 3, ini seringkali auto-imported
-
-const route = useRoute();
-
-// 'slug' di sini HARUS SAMA dengan nama di dalam kurung siku pada nama file Anda ([slug].vue)
-const parameterValue = computed(() => route.name as string);
-
-const pageTitle = computed(() => {
-  const val = parameterValue.value;
-  if (val) {
-    return val.charAt(0).toUpperCase() + val.slice(1).toUpperCase(); // Membuat huruf pertama kapital, misal "Tim"
-  }
-  return 'Profil'; // Fallback
-});
-</script>
 
 <style scoped>
-/* Gaya CSS spesifik komponen Anda bisa ditambahkan di sini jika perlu */
-/* Pastikan kelas 'bg-primary' terdefinisi di konfigurasi Tailwind CSS Anda */
+input[type="text"] {
+  line-height: normal;
+}
+button[type="submit"] {
+  margin-top: 0px;
+  margin-right: 0px;
+}
 </style>
